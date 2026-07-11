@@ -1,0 +1,11 @@
+# dependencies and build output
+/node_modules
+/.next
+/out
+
+# local environment files
+.env*
+
+# operating system files
+.DS_Store
+Thumbs.db
