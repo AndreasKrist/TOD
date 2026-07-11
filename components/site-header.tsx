@@ -1,7 +1,8 @@
 "use client";
+
 import { useEffect, useState } from "react";
 
-export function Logo() { return <a href="/" className="logo" aria-label="TOD home">T<span>O</span>D<em>®</em></a>; }
+export function Logo() { return <a href="/TOD" className="logo" aria-label="TOD home">T<span>O</span>D<em>®</em></a>; }
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
@@ -17,6 +18,6 @@ export function ThemeToggle() {
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <nav className="site-nav"><Logo /><div className={open ? "nav-links open" : "nav-links"}>
-    <a href="/">Home</a><a href="/articles">Articles</a><a href="/commonplace">Commonplace</a><a href="/#about">About</a><a href="/articles">Archive</a>
+    <a href="/TOD">Home</a><a href="/articles">Articles</a><a href="/commonplace">Commonplace</a><a href="/TOD#about">About</a><a href="/portofolio">Portfolio</a>
   </div><div className="nav-tools"><ThemeToggle /><button className="menu-button" onClick={() => setOpen(!open)} aria-label="Open menu">{open ? "×" : "≡"}</button></div></nav>;
 }
