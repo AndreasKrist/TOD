@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 function errorMessage(error?: string) {
   if (error === "unauthorized") return "That email is not allowed into this writing room.";
   if (error === "redirect") return "The sign-in redirect is not configured yet. Add the exact URL shown below in Supabase, then try again.";
-  if (error === "rate-limit") return "Too many sign-in requests. Wait one minute, then request one fresh link.";
+  if (error === "rate-limit") return "Supabase's default email service has reached its limit. Wait up to one hour, then request one fresh link.";
   if (error) return "The sign-in email could not be sent. Check the Supabase Auth email settings, then try again.";
   return null;
 }
