@@ -26,7 +26,11 @@ export const getArticle = cache(async (slug: string) => {
   return data as Article | null;
 });
 
-export function siteUrl(path = "") { return `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}${path}`; }
+export function siteUrl(path = "") {
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const normalizedPath = path ? `/${path.replace(/^\/+/, "")}` : "";
+  return `${baseUrl}${normalizedPath}`;
+}
 export function formatDate(value: string | null) {
   if (!value) return "UNPUBLISHED";
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", year: "numeric" }).format(new Date(value)).toUpperCase();
