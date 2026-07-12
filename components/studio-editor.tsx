@@ -6,6 +6,7 @@ import type { ContentBlock } from "@/lib/articles";
 import { ThemeToggle } from "@/components/site-header";
 import GridBlockEditor from "@/components/grid-block-editor";
 import RichTextEditor from "@/components/rich-text-editor";
+import { importArticleMarkdown } from "@/lib/article-import";
 
 type Draft = {
   id?: string;
@@ -27,6 +28,32 @@ const initialBlocks: ContentBlock[] = [
     content: "Start wherever the thought starts...",
   },
 ];
+const aiWritingPrompt = `Write a thoughtful, reflective TOD article about: [PUT YOUR TOPIC HERE]
+
+Reply only with the article in the exact Markdown format below. Do not add an introduction, explanation, or code fence.
+
+# Article title
+Summary: One or two sentence preview for the archive.
+
+## Main heading
+
+Paragraph text.
+
+> Optional quote.
+
+- Optional bullet point
+- Optional bullet point
+
+1. Optional numbered step
+2. Optional numbered step
+
+---
+
+[CALLOUT]
+An important takeaway.
+[/CALLOUT]
+
+Use ## for main headings and ### for smaller headings. Keep the voice personal, clear, and human.`;
 const tools: { type: BlockType; label: string; mark: string }[] = [
   { type: "heading", label: "Big heading", mark: "H2" },
   { type: "subheading", label: "Small heading", mark: "H3" },
@@ -61,6 +88,14 @@ export default function StudioEditor({
   const [blocks, setBlocks] = useState<ContentBlock[]>(
     article?.content?.length ? article.content : initialBlocks,
   );
+  const [title, setTitle] = useState(article?.title || "");
+  const [excerpt, setExcerpt] = useState(article?.excerpt || "");
+  const [seoTitle, setSeoTitle] = useState(article?.seo_title || "");
+  const [seoDescription, setSeoDescription] = useState(article?.seo_description || "");
+  const [promptText, setPromptText] = useState(aiWritingPrompt);
+  const [copyMessage, setCopyMessage] = useState("");
+  const [importDraft, setImportDraft] = useState("");
+  const [importMessage, setImportMessage] = useState("");
   const [featuredImage, setFeaturedImage] = useState(
     article?.featured_image || "",
   );
@@ -139,6 +174,29 @@ export default function StudioEditor({
   }
   function chooseIntention(value: "draft" | "publish") {
     if (intentionRef.current) intentionRef.current.value = value;
+  }
+  function importDraftIntoEditor() {
+    const imported = importArticleMarkdown(importDraft);
+    if (!imported.blocks.length) {
+      setImportMessage("I could not find any article blocks. Paste the Markdown draft itself, without an introduction from the AI.");
+      return;
+    }
+    const hasWrittenBlocks = blocks.some((block) => block.content && block.content !== initialBlocks[0].content);
+    if (hasWrittenBlocks && !window.confirm("Replace the current editor blocks with this imported AI draft?")) return;
+    setBlocks(imported.blocks);
+    if (imported.title) setTitle(imported.title);
+    if (imported.excerpt) setExcerpt(imported.excerpt);
+    if (imported.seoTitle) setSeoTitle(imported.seoTitle);
+    if (imported.seoDescription) setSeoDescription(imported.seoDescription);
+    setImportMessage(`Imported ${imported.blocks.length} editable block${imported.blocks.length === 1 ? "" : "s"}. Review it, then save your draft.`);
+  }
+  async function copyPrompt() {
+    try {
+      await navigator.clipboard.writeText(promptText);
+      setCopyMessage("Copied. Paste it into any AI, replace the topic, then bring its answer back here.");
+    } catch {
+      setCopyMessage("Clipboard access was blocked. Select the prompt and copy it manually.");
+    }
   }
   async function uploadFile(file: File, id: string) {
     setUploadingId(id);
@@ -256,7 +314,8 @@ export default function StudioEditor({
               name="title"
               aria-label="Article title"
               placeholder="Give this thought a title"
-              defaultValue={article?.title}
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
               required
             />
             <div className="editor-details">
@@ -287,11 +346,26 @@ export default function StudioEditor({
                 SHORT SUMMARY <small>(optional — TOD writes one from your article if blank)</small>
                 <input
                   name="excerpt"
-                  defaultValue={article?.excerpt}
+                  value={excerpt}
+                  onChange={(event) => setExcerpt(event.target.value)}
                   placeholder="A clear one or two sentence preview..."
                 />
               </label>
             </div>
+            <details className="ai-import-panel ai-prompt-panel" open>
+              <summary>ASK AI TO WRITE AN ARTICLE</summary>
+              <p>Replace the topic in this ready-made prompt, copy it, ask any AI, then paste the AI’s answer into the importer below.</p>
+              <textarea value={promptText} onChange={(event) => { setPromptText(event.target.value); setCopyMessage(""); }} rows={18} aria-label="AI article-writing prompt" />
+              <div className="ai-import-actions"><button type="button" onClick={copyPrompt}>COPY PROMPT</button><button type="button" onClick={() => { setPromptText(aiWritingPrompt); setCopyMessage(""); }}>RESET PROMPT</button></div>
+              {copyMessage && <p className="ai-import-message">{copyMessage}</p>}
+            </details>
+            <details className="ai-import-panel">
+              <summary>PASTE AN AI DRAFT</summary>
+              <p>Ask any AI to write in TOD Markdown, paste its answer here, then import it as editable blocks. This does not save or publish anything.</p>
+              <textarea value={importDraft} onChange={(event) => { setImportDraft(event.target.value); setImportMessage(""); }} placeholder={'# Article title\n\nShort summary or opening paragraph.\n\n## Heading\n\nParagraph.\n\n> Quote\n\n- List item\n\n[CALLOUT]\nImportant takeaway.\n[/CALLOUT]'} rows={13} />
+              <div className="ai-import-actions"><button type="button" onClick={importDraftIntoEditor}>IMPORT INTO EDITOR</button><button type="button" onClick={() => { setImportDraft(""); setImportMessage(""); }}>CLEAR</button></div>
+              {importMessage && <p className="ai-import-message">{importMessage}</p>}
+            </details>
             <div className="image-uploader">
               <input
                 ref={fileRef}
@@ -516,7 +590,8 @@ export default function StudioEditor({
                 SEO TITLE{" "}
                 <input
                   name="seo_title"
-                  defaultValue={article?.seo_title || ""}
+                  value={seoTitle}
+                  onChange={(event) => setSeoTitle(event.target.value)}
                   maxLength={70}
                   placeholder="Defaults to your article title"
                 />
@@ -525,7 +600,8 @@ export default function StudioEditor({
                 SEO DESCRIPTION{" "}
                 <textarea
                   name="seo_description"
-                  defaultValue={article?.seo_description || ""}
+                  value={seoDescription}
+                  onChange={(event) => setSeoDescription(event.target.value)}
                   maxLength={170}
                   placeholder="Defaults to the short summary"
                 />
@@ -540,7 +616,7 @@ export default function StudioEditor({
                 onClick={deleteCurrentArticle}
                 disabled={deleting}
               >
-                {deleting ? "DELETING..." : "DELETE THIS DRAFT"}
+                <span aria-hidden="true">🗑</span> {deleting ? "DELETING..." : "DELETE THIS ARTICLE"}
               </button>
             </div>
           )}
