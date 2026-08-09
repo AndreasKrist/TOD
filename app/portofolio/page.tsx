@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import PortfolioMotion from "@/components/portfolio-motion";
 import ProjectShowcase from "@/components/project-showcase";
+import { siteUrl as getSiteUrl } from "@/lib/articles";
 
 const fullName = "Andreas Mardohar Kristianto";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: `${fullName} — Portfolio`,
+  title: { absolute: `${fullName} — Portfolio` },
   description: "Portfolio of Andreas Mardohar Kristianto (Andre): software developer, abnormal thinker, and creator of Thoughts Of the Day.",
   keywords: ["Andreas Mardohar Kristianto", "Andre Mardohar Kristianto", "Andreas Kristianto", "Andre portfolio", "software developer Jakarta", "mobile app developer", "Thoughts Of the Day"],
   alternates: { canonical: "/portofolio" },
@@ -35,9 +36,13 @@ const structuredData = {
       jobTitle: "Software Developer",
       description: "Software developer, abnormal thinker, and creator of Thoughts Of the Day.",
       knowsAbout: ["Mobile app development", "Software development", "Digital products", "Writing", "Classical philosophy"],
+      sameAs: [
+        "https://github.com/AndreasKrist",
+        "https://www.linkedin.com/in/andreas-mardohar-kristianto-34951a230/",
+      ],
     },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: `${fullName} — Portfolio`, url: siteUrl, publisher: { "@id": `${siteUrl}/#andreas-mardohar-kristianto` }, inLanguage: "en" },
-    { "@type": "WebPage", "@id": `${siteUrl}/portofolio#webpage`, name: `${fullName} — Portfolio`, url: `${siteUrl}/portofolio`, about: { "@id": `${siteUrl}/#andreas-mardohar-kristianto` }, isPartOf: { "@id": `${siteUrl}/#website` } },
+    { "@type": "ProfilePage", "@id": `${siteUrl}/portofolio#webpage`, name: `${fullName} — Portfolio`, url: `${siteUrl}/portofolio`, mainEntity: { "@id": `${siteUrl}/#andreas-mardohar-kristianto` }, isPartOf: { "@id": `${siteUrl}/#website` } },
   ],
 };
 

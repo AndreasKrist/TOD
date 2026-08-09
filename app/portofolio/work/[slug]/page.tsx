@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import PortfolioMotion from "@/components/portfolio-motion";
 import CaseStudyReel from "@/components/case-study-reel";
 import { getPortfolioProject, portfolioProjects } from "@/lib/portfolio-projects";
+import { siteUrl } from "@/lib/articles";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,7 +13,14 @@ export function generateStaticParams() { return portfolioProjects.map((project) 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getPortfolioProject((await params).slug);
   if (!project) return {};
-  return { title: `${project.title} — Andreas Mardohar Kristianto`, description: project.description };
+  const url = siteUrl(`/portofolio/work/${project.slug}`);
+  return {
+    title: `${project.title} — Portfolio`,
+    description: project.description,
+    authors: [{ name: "Andreas Mardohar Kristianto", url: siteUrl("/portofolio") }],
+    alternates: { canonical: url },
+    openGraph: { type: "article", title: project.title, description: project.description, url, authors: ["Andreas Mardohar Kristianto"] },
+  };
 }
 
 export default async function CaseStudyPage({ params }: Props) {

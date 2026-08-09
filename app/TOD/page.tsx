@@ -22,7 +22,17 @@ const structuredData = {
   description,
   url: siteUrl("/TOD"),
   inLanguage: "en",
-  author: { "@type": "Person", name: "Andreas Mardohar Kristianto", url: siteUrl("/portofolio") },
+  author: {
+    "@type": "Person",
+    "@id": `${siteUrl()}/#andreas-mardohar-kristianto`,
+    name: "Andreas Mardohar Kristianto",
+    alternateName: ["Andreas Kristianto", "Andre Mardohar Kristianto", "Andre"],
+    url: siteUrl("/portofolio"),
+    sameAs: [
+      "https://github.com/AndreasKrist",
+      "https://www.linkedin.com/in/andreas-mardohar-kristianto-34951a230/",
+    ],
+  },
 };
 
 export default function TodPage() {

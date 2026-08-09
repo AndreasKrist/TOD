@@ -27,7 +27,16 @@ export const getArticle = cache(async (slug: string) => {
 });
 
 export function siteUrl(path = "") {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const configuredIsLocal = configuredUrl ? /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredUrl) : false;
+  const baseUrl = (
+    configuredUrl && (!configuredIsLocal || !vercelProductionUrl)
+      ? configuredUrl
+      : vercelProductionUrl
+        ? `https://${vercelProductionUrl}`
+        : "http://localhost:3000"
+  ).replace(/\/+$/, "");
   const normalizedPath = path ? `/${path.replace(/^\/+/, "")}` : "";
   return `${baseUrl}${normalizedPath}`;
 }

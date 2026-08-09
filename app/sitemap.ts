@@ -1,4 +1,19 @@
 import type { MetadataRoute } from "next";
 import { getPublishedArticles, siteUrl } from "@/lib/articles";
 import { portfolioProjects } from "@/lib/portfolio-projects";
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> { const articles = await getPublishedArticles(); return [{ url: siteUrl(), lastModified: new Date() }, { url: siteUrl("/portofolio"), lastModified: new Date() }, ...portfolioProjects.map((project) => ({ url: siteUrl(`/portofolio/work/${project.slug}`), lastModified: new Date() })), { url: siteUrl("/TOD"), lastModified: new Date() }, { url: siteUrl("/articles"), lastModified: new Date() }, { url: siteUrl("/commonplace"), lastModified: new Date() }, ...articles.map((article) => ({ url: siteUrl(`/articles/${article.slug}`), lastModified: new Date(article.updated_at) }))]; }
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getPublishedArticles();
+
+  return [
+    { url: siteUrl("/portofolio") },
+    ...portfolioProjects.map((project) => ({ url: siteUrl(`/portofolio/work/${project.slug}`) })),
+    { url: siteUrl("/TOD") },
+    { url: siteUrl("/articles") },
+    { url: siteUrl("/commonplace") },
+    ...articles.map((article) => ({
+      url: siteUrl(`/articles/${article.slug}`),
+      lastModified: new Date(article.updated_at),
+    })),
+  ];
+}
