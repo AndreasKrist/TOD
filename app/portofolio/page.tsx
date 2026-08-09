@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   publisher: fullName,
   category: "portfolio",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-  openGraph: { type: "website", url: "/portofolio", siteName: fullName, title: `${fullName} — Portfolio`, description: "Software, mobile products, and thoughts by Andreas Mardohar Kristianto.", images: [{ url: "/andre.jpg", width: 828, height: 1104, alt: "Andreas Mardohar Kristianto" }] },
-  twitter: { card: "summary_large_image", title: `${fullName} — Portfolio`, description: "Software, mobile products, and thoughts by Andreas Mardohar Kristianto.", images: ["/andre.jpg"] },
+  openGraph: { type: "website", url: "/portofolio", siteName: fullName, title: `${fullName} — Portfolio`, description: "Software, mobile products, and thoughts by Andreas Mardohar Kristianto.", images: [{ url: "/andre.webp", width: 828, height: 1104, alt: "Andreas Mardohar Kristianto" }] },
+  twitter: { card: "summary_large_image", title: `${fullName} — Portfolio`, description: "Software, mobile products, and thoughts by Andreas Mardohar Kristianto.", images: ["/andre.webp"] },
 };
 
-const marks = ["Software with care", "Mobile products", "Classical philosophy", "Always in progress"];
+const marks = ["Websites", "Mobile apps", "Articles", "Experiments"];
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -31,7 +31,7 @@ const structuredData = {
       name: fullName,
       alternateName: ["Andre Mardohar Kristianto", "Andreas Kristianto", "Andre"],
       url: `${siteUrl}/portofolio`,
-      image: `${siteUrl}/andre.jpg`,
+      image: `${siteUrl}/andre.webp`,
       jobTitle: "Software Developer",
       description: "Software developer, abnormal thinker, and creator of Thoughts Of the Day.",
       knowsAbout: ["Mobile app development", "Software development", "Digital products", "Writing", "Classical philosophy"],
@@ -47,35 +47,37 @@ export default function PortfolioPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     <nav className="portfolio-nav" aria-label="Portfolio navigation">
       <Link className="portfolio-monogram" href="/portofolio" aria-label="Andre's portfolio home">A<span>/</span></Link>
-      <div className="portfolio-nav-links"><a href="#work">Work</a><a href="#about">About</a><Link href="/TOD">TOD</Link></div>
+      <div className="portfolio-nav-links"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><span className="portfolio-nav-divider" aria-hidden="true">|</span><Link href="/TOD">TOD</Link></div>
       <a className="portfolio-hello" href="#contact">Let&apos;s talk <span>↗</span></a>
     </nav>
     <section className="portfolio-hero" id="top">
       <div className="portfolio-hero-copy">
         <p className="portfolio-kicker"><span /> {fullName.toUpperCase()} · SOFTWARE DEVELOPER &amp; ABNORMAL THINKER</p>
         <h1 aria-label="Andre makes things"><span className="portfolio-title-wrap"><span className="portfolio-title-line">ANDRE</span></span><span className="portfolio-title-wrap"><span className="portfolio-title-line portfolio-title-script">makes</span></span><span className="portfolio-title-wrap"><span className="portfolio-title-line portfolio-title-last">THINGS.</span></span></h1>
-        <p className="portfolio-hero-summary">LMS platforms, mobile apps, CRM &amp; project management tools — built with the same care I&apos;d give to reading Dostoevsky.</p>
+        <p className="portfolio-hero-summary">I turn abstractions into ideas, and ideas into things that matter. I make good things better.</p>
         <div className="portfolio-coordinates"><span>PORTFOLIO / 2026</span><span>JAKARTA, ID</span></div>
       </div>
       <div className="portfolio-hero-art hero-photo-art" aria-label="Portrait of Andreas Mardohar Kristianto">
         <div className="hero-art-grid" />
-        <div className="hero-photo-frame"><Image src="/andre.jpg" alt="Andreas Mardohar Kristianto" fill priority sizes="(max-width: 760px) 100vw, 44vw" /><span className="hero-eye-mask">LOOKING<br />AWAY</span></div>
-        <div className="hero-photo-label"><span>HELLO, I&apos;M</span><b>ANDRE</b><p>I BUILD SOFTWARE.<br />I READ CLASSICAL<br />PHILOSOPHY.</p></div>
-        <div className="hero-orbit-tag">CURIOUS<br />BY DEFAULT</div>
+        <div className="hero-photo-frame"><Image src="/andre.webp" alt="Andreas Mardohar Kristianto" fill priority sizes="(max-width: 760px) 100vw, 44vw" /></div>
+        <div className="hero-photo-label"><span>HELLO, I&apos;M</span><b>ANDRE</b><p>I BUILD SOFTWARE<br />I BUILD EXPERIENCE<br />I DO PHILOSOPHY</p></div>
+        <div className="hero-orbit-tag">I THINK<br />WHAT I DO</div>
         <a className="portfolio-scroll" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
       </div>
     </section>
     <section className="portfolio-intro" id="about">
       <div className="portfolio-intro-side" data-portfolio-reveal><p className="portfolio-section-label">01 / A LITTLE INTRODUCTION</p><div className="intro-portrait"><Image src="/andre2.jpg" alt="Andreas Mardohar Kristianto in profile" fill sizes="(max-width: 760px) 86vw, 28vw" /></div><span>ANDREAS M. KRISTIANTO / 02</span></div>
       <div className="portfolio-intro-main">
-        <h2 data-portfolio-reveal>I build software, then make room to <i>think</i> about it.</h2>
-        <p className="portfolio-body" data-portfolio-reveal>Outside of code, I read Dostoevsky and Nietzsche seriously—not as inspiration-quote fodder, but as frameworks for thinking about work, faith, and how to live. I&apos;m Catholic, drawn to minimalism, and currently reading my way through classical philosophy.</p>
+        <h2 data-portfolio-reveal>I make things by <i>contemplating</i> what they could become.</h2>
+        <div className="portfolio-body" data-portfolio-reveal>
+          <p>I am better with AI because I am a contemplator. I write 100% of my code with AI because I can utilize it 100%. When I am doing nothing, I start thinking about something. I spend my time reading great books: the essential ones, the classic ones, the anti-slop ones. I am always interested in becoming great, in becoming One. I always search for freedom, though for me, freedom is where my mind keeps thinking—even though my mind cannot stop thinking.</p>
+        </div>
         <a className="portfolio-pill" href="#work" data-portfolio-reveal>SEE THE WORK <span>↓</span></a>
         <div className="portfolio-mark-grid" data-portfolio-reveal>{marks.map((mark, index) => <div key={mark}><b>0{index + 1}</b><span>{mark}</span></div>)}</div>
       </div>
     </section>
     <ProjectShowcase />
-    <section className="portfolio-contact" id="contact"><p className="portfolio-section-label" data-portfolio-reveal>03 / KEEP IN TOUCH</p><h2 data-portfolio-reveal>Have an idea?<br /><i>Let&apos;s make it real.</i></h2><a href="mailto:hello@example.com" data-portfolio-reveal>SAY HELLO <span>↗</span></a></section>
+    <section className="portfolio-contact" id="contact"><p className="portfolio-section-label" data-portfolio-reveal>03 / KEEP IN TOUCH</p><h2 data-portfolio-reveal>Have an idea?<br /><i>Let&apos;s make it real.</i></h2><a href="mailto:andreaskrist2004@gmail.com" data-portfolio-reveal>SAY HELLO <span>↗</span></a></section>
     <footer className="portfolio-footer"><Link className="portfolio-monogram" href="#top">A<span>/</span></Link><p>© 2026 {fullName.toUpperCase()}</p><p>BUILT WITH CURIOSITY.</p></footer>
   </main>;
 }
