@@ -75,7 +75,7 @@ export default function PortfolioPage() {
       <div className="portfolio-intro-main">
         <h2 data-portfolio-reveal>I make things by <i>contemplating</i> what they could become.</h2>
         <div className="portfolio-body" data-portfolio-reveal>
-          <p>I am better with AI because I am a contemplator. I write 100% of my code with AI because I can utilize it 100%. When I am doing nothing, I start thinking about something. I spend my time reading great books: the essential ones, the classic ones, the anti-slop ones. I am always interested in becoming great, in becoming One. I always search for freedom, though for me, freedom is where my mind keeps thinking—even though my mind cannot stop thinking.</p>
+          <p>I am better with AI because I am a contemplator. I write 100% of my code with AI because I can utilize it 100%. When I am doing nothing, I start thinking about something. I spend my time reading great books: the essential ones, the classic ones, the anti-slop ones. I am always interested in becoming great, in becoming One. I always search for freedom, though for me, freedom is where my mind stops thinking—even though my mind cannot stop thinking.</p>
         </div>
         <a className="portfolio-pill" href="#work" data-portfolio-reveal>SEE THE WORK <span>↓</span></a>
         <div className="portfolio-mark-grid" data-portfolio-reveal>{marks.map((mark, index) => <div key={mark}><b>0{index + 1}</b><span>{mark}</span></div>)}</div>
