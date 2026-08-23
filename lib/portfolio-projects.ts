@@ -1,7 +1,18 @@
 export type CaseStudyStep = { label: string; title: string; copy: string };
 
+export type ProjectVisual = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+export type ProjectLink = {
+  label: string;
+  url: string;
+};
+
 export type PortfolioProject = {
-  slug: "saku" | "bojawi" | "crm-pm";
+  slug: "saku" | "bojawi" | "itel-web" | "itel-app" | "clinic-emr";
   number: string;
   kind: string;
   eyebrow: string;
@@ -12,51 +23,183 @@ export type PortfolioProject = {
   description: string;
   role: string;
   status: string;
+  availability: "SHIPPED" | "COMING SOON";
   brief: string;
   outcome: string;
   metrics: string[];
   steps: CaseStudyStep[];
+  cover: ProjectVisual;
+  gallery: ProjectVisual[];
+  links: ProjectLink[];
 };
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    slug: "saku", number: "01", kind: "THESIS PROJECT", eyebrow: "RESEARCH / EVALUATE", mark: "SK", orbit: "SUS +\nANOVA",
-    title: "SAKU", cardTitle: "SAKU —\nThesis project", description: "A thesis project supported by real usability evaluation data, including SUS and ANOVA findings.",
-    role: "Research · Product design · Evaluation", status: "Case study ready to expand",
-    brief: "SAKU turns a thesis project into a product story: start with the human problem, show the decisions behind the interface, then let the evaluation explain what worked.",
-    outcome: "The case study is grounded in actual usability evaluation. Use this page to connect the interface decisions to your SUS and ANOVA findings—not just show screens.",
-    metrics: ["SUS score — add your final result", "ANOVA finding — add your key comparison", "Participants — add your study count"],
+    slug: "saku",
+    number: "01",
+    kind: "FINTECH WEB APP",
+    eyebrow: "DESIGN / BUILD / SHIP",
+    mark: "SK",
+    orbit: "MONEY, MADE\nMORE LEGIBLE",
+    title: "SAKU",
+    cardTitle: "SAKU —\nMoney with context",
+    description: "A live personal-finance product for seeing where money is, where it is going, and what to do next.",
+    role: "Product design · Full-stack development · UX",
+    status: "Live web product",
+    availability: "SHIPPED",
+    brief: "SAKU brings balances, transactions, schedules, budgets, goals, and project spending into one coherent workspace. I designed and built the product around a simple idea: personal finance should explain the situation, not just list the numbers.",
+    outcome: "The shipped app turns everyday financial activity into a readable operating view. It also extends into SAKU Business, a beta workflow for separating personal funds from business capital, partner contributions, and profit sharing.",
+    metrics: [
+      "Live at app.saku-umkm.site",
+      "Personal finance and SAKU Business beta",
+      "Responsive dashboard, planning, and reporting flows",
+    ],
     steps: [
-      { label: "01 / CONTEXT", title: "Start with the question", copy: "Explain the problem your thesis set out to solve, who felt it, and what made the existing experience insufficient." },
-      { label: "02 / DESIGN", title: "Make the system legible", copy: "Use this section for your information architecture, key flows, and the moments where research changed the interface." },
-      { label: "03 / EVALUATION", title: "Let the evidence speak", copy: "Place your SUS and ANOVA results here, with one clear interpretation of what they mean for the product." },
+      { label: "01 / FRAME", title: "Make the money readable", copy: "I organized balances, cash flow, schedules, budgets, goals, and projects around the questions people actually ask when checking their finances." },
+      { label: "02 / SYSTEM", title: "Connect plans to activity", copy: "Transactions do not sit in isolation. Planned spending, category limits, and project budgets stay connected so the interface can explain what changed and why." },
+      { label: "03 / SHIP", title: "Build the full product surface", copy: "I carried the system from product thinking and interface design into a responsive, working web application with a separate public-facing site." },
+    ],
+    cover: { src: "/work/saku-dashboard.png", alt: "SAKU personal finance dashboard showing balance, cash flow, schedules, budgets, and recent transactions", caption: "SAKU / PERSONAL FINANCE DASHBOARD" },
+    gallery: [
+      { src: "/work/saku-dashboard.png", alt: "SAKU personal finance dashboard showing balance and planning tools", caption: "OVERVIEW / CASH FLOW AND PLANNING" },
+      { src: "/work/saku-project.png", alt: "SAKU project recap with budget, actual spend, remaining budget, and charts", caption: "PROJECT RECAP / PLAN VERSUS ACTUAL" },
+    ],
+    links: [
+      { label: "Visit SAKU", url: "https://www.saku-umkm.site/" },
+      { label: "Open the app", url: "https://app.saku-umkm.site/" },
     ],
   },
   {
-    slug: "bojawi", number: "02", kind: "IOS WORKSPACE APP", eyebrow: "BUILD / REVIEW", mark: "BJ", orbit: "WORK\nON IOS",
-    title: "BOJAWI", cardTitle: "BOJAWI —\nWorkspace app", description: "An iOS workspace app shaped through the App Store review journey.",
-    role: "Product design · iOS build · Release", status: "Case study ready to expand",
-    brief: "BOJAWI is a workspace app for keeping work visible and manageable on iOS. Its story is as much about shaping the product as it is about getting it through review.",
-    outcome: "Use the review journey as the narrative thread: what the product needed to communicate, what changed, and what you learned while preparing it for real users.",
-    metrics: ["App Store status — add release milestone", "Core flow — add your strongest user task", "Iteration — add the key review lesson"],
+    slug: "bojawi",
+    number: "02",
+    kind: "IOS + ANDROID APP",
+    eyebrow: "MOBILE / INTEGRATION / RELEASE",
+    mark: "BJ",
+    orbit: "THE WORKSPACE\nIN YOUR POCKET",
+    title: "BOJAWI",
+    cardTitle: "BOJAWI —\nWork in motion",
+    description: "The existing BOJAWI project workspace, translated into a focused mobile product for iOS and Android.",
+    role: "Mobile development · Product adaptation · Release",
+    status: "Shipped on iOS and Android",
+    availability: "SHIPPED",
+    brief: "BOJAWI already existed as a web platform. My work was to make that system useful on a phone: adapt its hierarchy, connect the existing services, and turn workspaces, tickets, documents, schedules, and collaboration into a production mobile experience.",
+    outcome: "The result is a real companion to the existing platform rather than a passive wrapper. Teams can create and manage tickets, assign work, track progress, open documents, review schedules, and keep conversations attached to the work from iOS or Android.",
+    metrics: [
+      "Released on the App Store and Google Play",
+      "Tickets, workspaces, calendars, documents, and chat",
+      "Mobile client for an existing web platform",
+    ],
     steps: [
-      { label: "01 / INTENT", title: "Give work a calmer home", copy: "Describe the workspace problem BOJAWI tackles and the small, specific behavior you wanted to make easier." },
-      { label: "02 / BUILD", title: "Design for the handheld moment", copy: "Show the iOS flows, hierarchy, and interaction decisions that make the app feel focused rather than crowded." },
-      { label: "03 / RELEASE", title: "Learn through review", copy: "Document the App Store review journey, the changes it asked of you, and what it clarified about the product." },
+      { label: "01 / TRANSLATE", title: "Respect the existing system", copy: "I mapped the portal's established entities and workflows before deciding what belonged in the mobile navigation and what needed a smaller-screen interaction model." },
+      { label: "02 / ADAPT", title: "Put the next action first", copy: "Dense project-management surfaces became focused mobile flows for creating tickets, checking deadlines, assigning responsibility, and following progress." },
+      { label: "03 / RELEASE", title: "Ship both platforms", copy: "I integrated the mobile experience with the existing product services and took the app through release on both iOS and Android." },
+    ],
+    cover: { src: "/work/bojawi-app.png", alt: "BOJAWI App Store presentation showing workspaces, ticket creation, kanban tracking, and task progress", caption: "BOJAWI / APP STORE RELEASE" },
+    gallery: [
+      { src: "/work/bojawi-app.png", alt: "BOJAWI mobile app screens for workspaces, tickets, kanban, and progress", caption: "MOBILE WORKSPACE / IOS RELEASE" },
+    ],
+    links: [
+      { label: "View on App Store", url: "https://apps.apple.com/us/app/bojawi/id6778663696" },
+      { label: "View on Google Play", url: "https://play.google.com/store/apps/details?id=com.pm.bojawi" },
     ],
   },
   {
-    slug: "crm-pm", number: "03", kind: "MOBILE CRM & PM", eyebrow: "PLAN / SHIP", mark: "CP", orbit: "WORK\nIN MOTION",
-    title: "CRM / PM", cardTitle: "CRM / PM —\nMobile tools", description: "A mobile CRM and project-management tool; its screenshots and case study are in progress.",
-    role: "Mobile product design · Systems thinking", status: "In progress",
-    brief: "This template is ready for a CRM and project-management case study. The useful story is not every feature—it is how the mobile experience helps someone see the next important thing.",
-    outcome: "When your screens are ready, turn this into a before-and-after narrative: the operational friction, the new mobile flow, and the proof that it improved the work.",
-    metrics: ["Screenshots — add your final set", "Workflow — add the task you simplified", "Impact — add the result or user feedback"],
-    steps: [
-      { label: "01 / FRICTION", title: "Find the work that slips", copy: "Name the CRM or project-management moment that becomes difficult away from a desk." },
-      { label: "02 / FLOW", title: "Keep the next move visible", copy: "Use this space for the mobile flow, the decision hierarchy, and the system rules behind it." },
-      { label: "03 / PROOF", title: "Show the change", copy: "Add the finished screens, a concise result, and the lesson you would carry into the next version." },
+    slug: "itel-web",
+    number: "03",
+    kind: "NEXT.JS REPLATFORM",
+    eyebrow: "REBUILD / SCALE / LAUNCH",
+    mark: "IW",
+    orbit: "WORDPRESS OUT\nNEXT.JS IN",
+    title: "ITEL WEB",
+    cardTitle: "ITEL —\nBeyond WordPress",
+    description: "A ground-up Next.js rebuild that gave ITEL a faster, more scalable home for courses, funding, and learning content.",
+    role: "Frontend architecture · Next.js development · Migration",
+    status: "Live production website",
+    availability: "SHIPPED",
+    brief: "ITEL's previous site was built on WordPress. I rebuilt the experience with Next.js so the team could grow a content-rich training platform on a cleaner, more scalable technical foundation while preserving the paths learners rely on.",
+    outcome: "The production site now brings course discovery, funding information, events, pathways, promotions, and learning resources into a cohesive modern frontend. The redesign also establishes a web foundation that can evolve alongside ITEL's mobile products.",
+    metrics: [
+      "WordPress to Next.js replatform",
+      "Course, funding, event, and resource discovery",
+      "Live at itel.com.sg",
     ],
+    steps: [
+      { label: "01 / AUDIT", title: "Preserve what learners need", copy: "I identified the essential journeys in the WordPress site—finding courses, understanding funding, and reaching the right enquiry path—before rebuilding the interface." },
+      { label: "02 / REBUILD", title: "Create a stronger foundation", copy: "I reimplemented the website with Next.js and reusable product patterns that are easier to extend than the previous page-builder structure." },
+      { label: "03 / LAUNCH", title: "Move the real site forward", copy: "The rebuilt experience now runs in production with a clearer hierarchy across training programmes, promotions, pathways, resources, and support." },
+    ],
+    cover: { src: "/work/itel-website.png", alt: "ITEL Learning Systems website homepage with technology training course and funding calls to action", caption: "ITEL / NEXT.JS PRODUCTION SITE" },
+    gallery: [
+      { src: "/work/itel-website.png", alt: "ITEL Learning Systems website rebuilt with Next.js", caption: "LIVE HOMEPAGE / COURSE DISCOVERY" },
+    ],
+    links: [
+      { label: "Visit itel.com.sg", url: "https://itel.com.sg/" },
+    ],
+  },
+  {
+    slug: "itel-app",
+    number: "04",
+    kind: "IOS + ANDROID APP",
+    eyebrow: "MOBILE / API / PRODUCT",
+    mark: "IA",
+    orbit: "LEARNING + CRM\nONE MOBILE LAYER",
+    title: "ITEL APP",
+    cardTitle: "ITEL App —\nLearn and manage",
+    description: "A mobile product combining ITEL's public learning experience with actionable flows from its existing CRM portal.",
+    role: "Mobile development · API integration · Product adaptation",
+    status: "Shipped on iOS and Android",
+    availability: "SHIPPED",
+    brief: "The ITEL App joins two existing worlds: the public course and content experience on itel.com.sg, and operational CRM capabilities from ITEL's portal. I built the mobile interface and integrations; the underlying CRM portal itself was already in place.",
+    outcome: "Learners can discover courses, check funding and schedules, follow events and promotions, receive notifications, and work with account-specific information from one mobile product. It is a functional client for the existing systems, not simply a website shown inside an app.",
+    metrics: [
+      "Released on the App Store and Google Play",
+      "Course discovery, membership, schedules, and CRM-backed flows",
+      "Mobile client integrated with existing ITEL systems",
+    ],
+    steps: [
+      { label: "01 / COMBINE", title: "Join public and private journeys", copy: "I brought public course discovery and authenticated account workflows into one navigation model without blurring what each underlying system owns." },
+      { label: "02 / INTEGRATE", title: "Make existing services mobile", copy: "The app calls the existing platform services and presents them through purpose-built mobile UI so users can view and manage real information on the move." },
+      { label: "03 / SHIP", title: "Keep a live product moving", copy: "I delivered the app on iOS and Android and continued improving the interface, performance, notifications, account handling, and product features after launch." },
+    ],
+    cover: { src: "/work/itel-app.png", alt: "ITEL App Store presentation showing courses, course details, events, and ITEL assistant", caption: "ITEL APP / IOS + ANDROID" },
+    gallery: [
+      { src: "/work/itel-app.png", alt: "ITEL mobile app screens for courses, funding, events, and assistance", caption: "MOBILE PRODUCT / COURSE AND ACCOUNT FLOWS" },
+    ],
+    links: [
+      { label: "View on App Store", url: "https://apps.apple.com/id/app/itel-app/id6753581536?l=id" },
+      { label: "View on Google Play", url: "https://play.google.com/store/apps/details?id=com.itel.app&hl=id" },
+    ],
+  },
+  {
+    slug: "clinic-emr",
+    number: "05",
+    kind: "CLINIC EMR WEB APP",
+    eyebrow: "DESIGN / BUILD / IN PROGRESS",
+    mark: "EM",
+    orbit: "CALMER CLINICS\nCLEARER CARE",
+    title: "CLINIC EMR",
+    cardTitle: "Clinic EMR —\nOne calm workflow",
+    description: "An electronic medical record and clinic-operations app designed to carry staff from the waiting room through the patient's discharge.",
+    role: "Product design · Full-stack development · Healthcare workflows",
+    status: "In development · Coming soon",
+    availability: "COMING SOON",
+    brief: "Platform Klinik is an EMR and clinic-operations system built around one continuous workflow. It brings structured clinical records, patient queues, role-based access, medicine handover, payments, and operational accountability into a single working surface.",
+    outcome: "The product is still in development. The current system already establishes a structured domain model, configurable staff roles and permissions, and an audit-aware foundation intended to make daily clinic work easier to follow without losing clinical detail.",
+    metrics: [
+      "36 structured data entities in the current system",
+      "Configurable role-based access control",
+      "Clinical records, queues, medicine batches, payments, and audit trails",
+    ],
+    steps: [
+      { label: "01 / MODEL", title: "Structure the clinical reality", copy: "I am turning the clinic's people, encounters, records, medicines, payments, and permissions into a coherent domain model before letting the interface simplify it." },
+      { label: "02 / FLOW", title: "Follow the patient journey", copy: "The product is organized around the real sequence of clinic work—from arrival and queue management to clinical documentation, dispensing, payment, and discharge." },
+      { label: "03 / BUILD", title: "Design for trust and control", copy: "Role-based access and audit trails are part of the product foundation so staff can work efficiently while sensitive clinical activity remains attributable and controlled." },
+    ],
+    cover: { src: "/work/clinic-emr.png", alt: "Platform Klinik EMR staff login screen with a dark teal clinical operations introduction and secure access form", caption: "PLATFORM KLINIK / EMR IN DEVELOPMENT" },
+    gallery: [
+      { src: "/work/clinic-emr.png", alt: "Platform Klinik electronic medical record app staff access screen", caption: "STAFF ACCESS / CLINIC OPERATIONS PLATFORM" },
+    ],
+    links: [],
   },
 ];
 
