@@ -1,0 +1,289 @@
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42% 52%;
+  gap: 6%;
+  padding-inline: var(--side);
+  border-top: 1px solid var(--line);
+  overflow: clip;
+  scroll-margin-top: 80px;
+}
+.journey-copy { position: relative; padding-block: clamp(56px, 5.5vw, 100px) clamp(75px, 8vw, 144px); }
+.journey .journey-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: var(--tone);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+}
+.journey-path circle {
+  fill: var(--tone);
+  stroke: var(--page);
+  opacity: 0;
+}
+.journey-copy h2 { font-size: clamp(4rem, 6.45vw, 7.5rem); }
+.journey-stories {
+  margin-top: clamp(24px, 2.2vw, 44px);
+  font-size: clamp(.96rem, 1.12vw, 1.2rem);
+  padding-left: 2.4em;
+}
+.journey-stories li { padding: 2.05em 0; }
+.journey-stories li + li { border-top: 1px solid var(--line); }
+.journey-stories li:last-child { padding-bottom: 0; }
+.journey-stories li > div { display: flex; justify-content: space-between; align-items: center; gap: .5em; }
+.journey-stories h3 { position: relative; font-size: 1.74em; font-weight: 580; line-height: 1.2; letter-spacing: -.05em; }
+.journey-stories h3 i {
+  position: absolute;
+  left: -1.35em;
+  top: .6em;
+  translate: -50% -50%;
+  height: .6em;
+  width: .6em;
+  border-radius: 50%;
+  background: var(--page);
+  border: 2px solid var(--tone);
+  box-shadow: 0 0 0 3px var(--page);
+  transition: background .18s, box-shadow .4s var(--ease);
+}
+.journey-stories [data-stop="past"] h3 i { background: var(--tone); }
+.journey-stories [data-stop="current"] h3 i {
+  background: var(--tone);
+  box-shadow: 0 0 0 3px var(--page), 0 0 0 5px var(--tone), 0 0 0 10px color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.journey-stories [data-stop="current"] h3 { color: var(--tone); }
+.journey-stories strong { display: block; font-weight: 500; font-size: 1.11em; margin-top: .21em; }
+.journey-stories p, .journey-stories li span { color: var(--muted); }
+.journey-stories li span { font-size: .89em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.journey-stories p { margin-top: .45em; max-width: 48ch; text-wrap: pretty; }
+.journey-stories a {
+  display: inline-flex;
+  align-items: center;
+  margin: .75em 1.35em 0 0;
+  gap: .3em;
+  color: var(--tone);
+  font-weight: 540;
+}
+.journey-stories svg { width: 1em; }
+.journey-stories a:hover svg { transform: translate(2px,-2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .journey-stories h3 { transition: color .32s; }
+  .journey-stories [data-stop="current"] h3 i { animation: journey-stop .38s var(--ease); }
+}
+@keyframes journey-stop { 0% { scale: .8; } 45% { scale: 1.24; } }
+
+/* The strap and badge pivot together. The two printed faces turn inside the sleeve. */
+.pass-stage {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: clamp(540px, 100svh, 1080px);
+}
+.pass-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10%;
+  background: radial-gradient(#35342c38 .8px,transparent .9px) 50% 50% / 18px 18px;
+  mask-image: radial-gradient(ellipse, black 25%, transparent 72%);
+}
+.pass-cord {
+  container-type: inline-size;
+  width: min(29vw, 480px);
+  position: absolute;
+  height: 65%;
+  left: 46%;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  transform: rotate(-5deg);
+}
+.pass-strap {
+  position: absolute;
+  inset: -14% auto 65cqw 50%;
+  translate: -50% 0;
+  width: 14cqw;
+  border-radius: 0 0 2cqw 2cqw;
+  background:
+    repeating-linear-gradient(10deg, #0001 0 1px, #fff1 1px 2px),
+    linear-gradient(90deg,#0003,#fff1 7%,transparent 17% 80%,#fff2 93%,#0003),
+    var(--tone);
+  box-shadow: 1cqw 1cqw 4cqw #17203622, inset 0 -2cqw 1.6cqw #0004;
+  overflow: hidden;
+}
+.pass-strap span {
+  writing-mode: vertical-rl;
+  position: absolute;
+  bottom: 3cqw;
+  color: #ffffffdc;
+  font: 750 7cqw/14cqw Arial, sans-serif;
+  letter-spacing: -.08em;
+  white-space: nowrap;
+}
+.pass-holder { position: absolute; width: 100%; aspect-ratio: 1.52; bottom: 0; perspective: 250cqw; }
+.pass-holder::before, .pass-holder::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+}
+.pass-holder::before {
+  top: -4cqw;
+  width: 17cqw;
+  height: 5cqw;
+  background: linear-gradient(106deg,#666,#e8eced 9%,#999 14%,#fff 45%,#b7bdc6 67%,#606267 90%,#fff);
+  border-radius: .9cqw;
+  border: 1px solid #999;
+  box-shadow: 0 .55cqw .8cqw #0004;
+}
+.pass-holder::after {
+  top: -.6cqw;
+  width: 7cqw;
+  height: 7cqw;
+  border-radius: .6cqw .6cqw 1.5cqw 1.5cqw;
+  background: linear-gradient(#555,#aaa 13%,#fff 16%,#bbc0c6 33%,#e1e2df 48%,#888 83%,#555 93%,#fff);
+  box-shadow: .3cqw .5cqw .65cqw #0005;
+}
+.pass-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  transform-style: preserve-3d;
+  transition: transform .68s cubic-bezier(.25,.8,.2,1);
+}
+.portfolio .pass-card:active { cursor: grabbing; transform: none; }
+.pass-holder[data-back="true"] .pass-card { transform: rotateY(180deg); }
+.pass-front, .pass-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.5cqw;
+  backface-visibility: hidden;
+  overflow: hidden;
+  text-align: left;
+  border: 1.35cqw solid #fff;
+  box-shadow: inset 0 0 0 1px #0002, inset 0 0 1cqw #0001,
+    0 0 0 1px #0002, 0 1cqw 2cqw #2024311c, 1cqw 5cqw 8cqw #19191a2b;
+}
+.pass-front {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 6%;
+  padding: 8cqw 5cqw 13cqw;
+  background: #f5f4ef;
+  align-items: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The sleeve catches a quick glint as it turns, then a softer moving reflection. */
+  .pass-cord[data-visible] :is(.pass-front, .pass-back)[aria-hidden="false"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(116deg,
+      transparent 27%, #ffffff20 39%, transparent 42% 46%,
+      #ffffff47 53%, #ffffff14 62%, transparent 72%);
+    animation: pass-glint 1.1s .12s cubic-bezier(.22,.55,.38,1) both,
+      pass-shimmer 4.6s 1.22s ease-in-out infinite;
+  }
+}
+@keyframes pass-glint {
+  from { transform: translateX(-90%); }
+  to { transform: translateX(90%); }
+}
+@keyframes pass-shimmer {
+  0%, 100% { transform: translateX(90%); opacity: 0; }
+  18%, 80% { opacity: .78; }
+  45%, 55% { transform: translateX(-90%); opacity: 0; }
+}
+.pass-front img { width: 100%; height: 41cqw; object-fit: cover; object-position: top; border-radius: 1cqw; }
+.pass-print { font-size: 4cqw; font-weight: 510; letter-spacing: -.035em; }
+.pass-print b { display: block; font: bold 8cqw/.94 Arial, sans-serif; letter-spacing: -.08em; }
+.pass-print sup { top: -.3em; font-size: .72em; }
+.pass-print strong { display: block; font-size: 8cqw; line-height: .96; margin: 1.6cqw 0; font-weight: 600; letter-spacing: -.062em; }
+.pass-strip {
+  position: absolute;
+  inset: auto 0 0;
+  padding-inline: 5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 11cqw;
+  font-size: 3.4cqw;
+  letter-spacing: -.03em;
+  font-weight: 520;
+  color: white;
+  background: var(--tone);
+}
+.pass-strip svg, .pass-back svg { height: 5.5cqw; width: 5.5cqw; }
+.pass-strip span, .pass-return { display: inline-flex; align-items: center; gap: 1.3cqw; }
+.pass-back {
+  transform: rotateY(180deg);
+  background: var(--tone);
+  padding: 10cqw 6cqw;
+  color: white;
+  font-size: 4cqw;
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+.pass-return { position: absolute; right: 5cqw; bottom: 3cqw; }
+.pass-social {
+  position: absolute;
+  inset: 31% 8% auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s, visibility .12s;
+}
+.pass-holder[data-back="true"] .pass-social {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .22s .34s, visibility 0s .34s;
+}
+.pass-social a {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  padding-block: .49em;
+  font-size: 5cqw;
+  font-weight: 520;
+  color: white;
+  border-top: 1px solid #fff7;
+  letter-spacing: -.035em;
+}
+.pass-social svg:last-child { margin-left: auto; }
+.pass-social a:hover svg:last-child { transform: translate(2px, -2px); }
+.pass-social a:focus-visible { outline-color: white; }
+
+@media (min-width: 761px) and (max-width: 910px) {
+  .pf-links { gap: 1.15rem; justify-self: center; }
+  .pf-nav { grid-template-columns: auto 1fr auto; }
+  .pass-cord { width: 32vw; height: 58%; }
+}
+@media (max-width: 760px) {
+  .journey { grid-template-columns: 1fr; gap: 0; scroll-margin-top: 68px; }
+  .pass-stage { position: relative; height: min(75vw, 340px); }
+  .pass-cord { height: 94%; width: min(69vw, 300px); left: 46%; }
+  .journey-copy { padding: 18px 0 58px; }
+  .journey-copy h2 { font-size: min(14vw, 76px); }
+  .journey-stories { padding-left: 2em; margin-top: 10px; }
+  .journey-stories li { padding-block: 1.55em; }
+  .journey-stories li:first-child { padding-top: 2.2em; }
+  .journey .journey-path { stroke-width: 2; }
+  .journey-stories h3 i { left: -1.13em; }
+  .journey-stories li > div { align-items: baseline; flex-wrap: wrap; gap: .22em .8em; }
+  .journey-stories h3 { font-size: 1.34em; }
+  .journey-stories li span { font-size: .82em; }
+  .pass-strip { font-size: 4.4cqw; }
+  .pass-back { font-size: 4.7cqw; }
+  .pass-social { inset: 30% 8% auto; }
+  .pass-social a { font-size: 5.55cqw; min-height: 15cqw; padding-block: .2em; }
+}
+@media (max-width: 355px) {
+  .pf-brand { font-size: .94em; gap: .4em; }
+  .pf-nav .pf-pill { padding-inline: .78em; }
+}

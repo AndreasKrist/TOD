@@ -1,0 +1,94 @@
+.desk-join { position: absolute; top: var(--intro-run); height: 1px; left: 0; }
+.desk-runway { height: 100%; }
+.design-desk .reel-play, .project-reel { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The sticky frame extends one screen over the real gallery. The cutout at
+     the end thus reveals the live links in exactly their resting positions. */
+  .desk-runway:has(.desk-stage[data-phase]) { height: calc(100% + max(var(--stage), 100dvh)); pointer-events: none; }
+  .desk-stage { z-index: 4; pointer-events: auto; }
+  .desk-stage[data-phase="film"] { height: 100dvh; }
+  .desk-stage[data-phase="film"]:has(.project-reel[data-controls="false"]) { pointer-events: none; }
+  .desk-stage[data-phase="work"] { visibility: hidden; pointer-events: none; }
+  .desk-stage:is([data-phase="film"],[data-phase="work"])::before,
+  .desk-stage:is([data-phase="film"],[data-phase="work"]) .desk-canvas { opacity: 0; }
+  .desk-stage:is([data-phase="film"],[data-phase="work"]) .desk-canvas,
+  .desk-stage:is([data-phase="film"],[data-phase="work"]) .desk-canvas * { visibility: hidden !important; pointer-events: none; }
+  .design-desk .reel-play {
+    display: flex;
+    border-radius: 2em;
+    background: var(--ink);
+    padding: .75em 1.1em;
+    color: var(--page);
+    gap: .5em;
+    transition: transform .18s var(--ease);
+  }
+  .desk-actions { gap: clamp(14px, 2vw, 32px); }
+  .desk-actions .reel-play svg { width: 1em; }
+  .project-reel {
+    display: block;
+    z-index: 5;
+    position: absolute;
+    inset: var(--bar) 0 auto;
+    height: calc(100dvh - var(--bar));
+    visibility: hidden;
+    overflow: hidden;
+    color: #2c1433;
+    isolation: isolate;
+  }
+  .project-reel[data-visible="true"] { visibility: visible; }
+  .project-reel[data-dark="true"] { color: white; }
+  .project-reel canvas { display: block; height: 100%; width: 100%; }
+  .reel-caption {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    position: absolute;
+    inset: auto var(--side) max(4svh, 20px);
+    visibility: hidden;
+    font-weight: 550;
+  }
+  .project-reel[data-visible="true"][data-controls="true"] .reel-caption { visibility: inherit; }
+  .reel-caption a, .reel-transport, .reel-seek, .reel-transport button {
+    display: flex;
+    align-items: center;
+    gap: .35em;
+    justify-content: center;
+    min-height: 44px;
+    font-size: clamp(.95rem, 1.12vw, 1.3rem);
+  }
+  .reel-caption a:first-child { justify-self: start; font-size: clamp(1.2rem, 1.8vw, 2rem); letter-spacing: -.055em; }
+  .reel-caption a:last-child { justify-self: end; }
+  .reel-transport > button { width: 44px; }
+  .reel-seek { position: relative; gap: 0; }
+  .reel-seek button { position: relative; width: clamp(40px, 4vw, 84px); }
+  .reel-seek button::before, .reel-seek::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    height: 3px;
+    background: currentColor;
+    opacity: .34;
+  }
+  .reel-seek button::before { left: 2px; right: 2px; }
+  .reel-seek::after {
+    pointer-events: none;
+    opacity: 1;
+    mask-image: repeating-linear-gradient(to right, transparent 0 2px, black 2px calc(20% - 2px), transparent calc(20% - 2px) 20%);
+    clip-path: inset(0 calc(100% - var(--played, 0) * 100%) 0 0);
+  }
+  .project-reel :focus-visible { outline-color: currentColor; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reel-seek button:hover::before { height: 6px; opacity: .7; }
+  .reel-caption a:hover svg { transform: translate(2px,-2px); }
+  .reel-play:hover { transform: translateY(-2px); }
+}
+@media (max-width: 760px) {
+  .reel-caption { grid-template-columns: 1fr auto; gap: 5px; }
+  .reel-transport { grid-column: span 2; grid-row: 2; }
+  .reel-seek { flex: 1; }
+  .reel-seek button { width: 20%; }
+  .desk-actions { font-size: .93em; }
+}

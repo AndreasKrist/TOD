@@ -7,7 +7,7 @@ export async function GET() {
   const lines = [
     "# Andreas Mardohar Kristianto",
     "",
-    "> Software developer, abnormal thinker, and creator of Thoughts Of the Day (TOD). Builds LMS platforms, mobile apps, and CRM/project management tools. Based in Jakarta, Indonesia.",
+    "> Software designer, developer, and creator of Thoughts Of the Day (TOD). Designs and builds web and mobile apps in Jakarta, Indonesia.",
     "",
     "## Portfolio",
     `- [Portfolio](${siteUrl("/portofolio")}): Work, background, and how to get in touch.`,

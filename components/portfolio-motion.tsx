@@ -4,37 +4,33 @@ import { useEffect } from "react";
 
 export default function PortfolioMotion() {
   useEffect(() => {
-    const root = document.documentElement;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    root.classList.add("portfolio-is-ready");
+    // Measuring the hero can interrupt the initial smooth scroll to a deep link.
+    const section = location.hash.slice(1);
+    if (["work", "journey", "about", "contact"].includes(section)) {
+      const target = document.getElementById(section);
+      if (target && target.getBoundingClientRect().top > window.innerHeight * .5) {
+        target.scrollIntoView({ behavior: "instant" });
+      }
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches || !("IntersectionObserver" in window)) return;
 
-    if (reducedMotion) return () => root.classList.remove("portfolio-is-ready");
-
-    const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-portfolio-reveal]"));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.target.classList.toggle("portfolio-in-view", entry.isIntersecting));
-    }, { threshold: 0.14, rootMargin: "0px 0px -8%" });
-    revealItems.forEach((item) => observer.observe(item));
-
-    let frame = 0;
-    const updateScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty("--portfolio-scroll-y", String(window.scrollY));
-        root.classList.toggle("portfolio-has-scrolled", window.scrollY > 18);
-      });
-    };
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateScroll);
-      root.classList.remove("portfolio-is-ready");
-      root.classList.remove("portfolio-has-scrolled");
-    };
+    // Only animate content below the fold. All text stays visible without JS.
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (!reduced.matches) {
+          target.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], {
+            duration: 650, easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+          });
+        }
+      }
+    });
+    document.querySelectorAll("[data-portfolio-reveal]").forEach(item => {
+      if (item.getBoundingClientRect().top >= window.innerHeight) observer.observe(item);
+    });
+    return () => observer.disconnect();
   }, []);
-
   return null;
 }

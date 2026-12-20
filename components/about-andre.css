@@ -1,0 +1,267 @@
+.pf-about {
+  --night: #10080b;
+  --accent: color-mix(in srgb, var(--tone) 87%, white);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 80px;
+  background: var(--night);
+  color: var(--page);
+  display: grid;
+  align-items: center;
+  min-height: clamp(640px, 54vw, 980px);
+  padding: clamp(72px, 7vw, 132px) calc(var(--side) + 3vw);
+}
+
+.pf-about::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/portfolio/grain.svg");
+  opacity: .068;
+}
+.andre-stage {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 45%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 18%);
+}
+.andre-shot {
+  position: absolute;
+  top: -11%;
+  left: 52%;
+  max-width: none;
+  height: 148%;
+  width: auto;
+  transform: translateX(-64%);
+  mask-image: linear-gradient(to right, transparent 46.5%, black 51%, black 79%, transparent 90%);
+}
+.andre-shot:first-child {
+  top: -6%;
+  height: 145%;
+  transform: translateX(-63%);
+  mask-image: linear-gradient(to right, transparent 51%, black 54%, black 75%, transparent 88%);
+}
+.andre-shot[aria-hidden="true"] { visibility: hidden; }
+.andre-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.andre-copy { width: min(41vw, 735px); }
+.andre-location {
+  display: flex;
+  align-items: center;
+  gap: .68em;
+  font-size: clamp(.92rem, 1.12vw, 1.25rem);
+  letter-spacing: -.025em;
+  font-weight: 500;
+}
+.andre-location time { color: #beb9ba; font-variant-numeric: tabular-nums; }
+.andre-location svg { width: 1.9em; height: 1.9em; }
+.pf-about h2 {
+  font-size: min(9.1vw, 10.4rem);
+  font-weight: 485;
+  margin: .33em 0 .28em -.04em;
+  white-space: nowrap;
+}
+.portfolio main[data-type] .pf-about h2 em {
+  position: relative;
+  color: inherit;
+  /* Leave room for italic overhang when the grain is clipped to the text. */
+  padding-inline: .12em;
+  margin-inline: -.12em;
+}
+@supports (background-clip: text) {
+  .pf-about h2, .pf-about h2 em {
+    background: linear-gradient(#fafaf8de, #fafaf8de), url("/portfolio/grain.svg") 30px 45px;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.pf-about h2 svg {
+  position: absolute;
+  bottom: -.025em;
+  left: .12em;
+  width: calc(103% - .24em);
+  height: .25em;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+.andre-copy p {
+  max-width: 23em;
+  font-size: clamp(1.12rem, 1.74vw, 1.95rem);
+  line-height: 1.48;
+  letter-spacing: -.033em;
+  text-wrap: balance;
+  font-weight: 420;
+}
+.andre-copy p + p { margin-block: .95em; color: #c4bfc0; }
+.andre-copy a { font-size: clamp(1rem, 1.13vw, 1.24rem); border-color: #ffffff78; }
+.portfolio .andre-key {
+  --press-x: 0;
+  --press-y: 0;
+  --spot-x: calc(50% + 50% * var(--press-x));
+  --spot-y: calc(50% + 50% * var(--press-y));
+  --pressed: perspective(7em) translateY(.01em)
+    rotateX(calc(-17deg * var(--press-y))) rotateY(calc(8deg * var(--press-x)))
+    rotateZ(calc(2.6deg * var(--press-x))) scale(.98);
+  --rebound: perspective(7em) translateY(-.36em)
+    rotateX(calc(8deg * var(--press-y))) rotateY(calc(-4deg * var(--press-x)))
+    rotateZ(calc(-1.5deg * var(--press-x))) scale(1.025);
+  position: relative;
+  top: .09em;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  height: max(44px, 2.4em);
+  margin: min(-.25em, calc(1.04em - 22px)) .12em;
+  border-radius: .48em;
+  font-size: .82em;
+  font-weight: 550;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.andre-key::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - .9em) 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--tone) 58%, black);
+  box-shadow: 0 .14em .22em #0009, 0 0 0 1px #0008;
+}
+.andre-key span {
+  position: relative;
+  pointer-events: none;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  padding: .34em .7em;
+  border-radius: inherit;
+  background: linear-gradient(#ffffff30, transparent), var(--tone);
+  box-shadow: inset 0 0 0 1px #fff5, inset 0 .1em .12em #fff4;
+  transform: translateY(-.18em);
+  transition: transform .18s var(--ease);
+}
+.andre-key span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--spot-x) var(--spot-y), #fff9, #fff2 24%, transparent 56%);
+  opacity: 0;
+}
+.andre-key i {
+  position: absolute;
+  left: var(--spot-x);
+  top: var(--spot-y);
+  translate: -50% -50%;
+  border-radius: 50%;
+  width: 210%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, transparent 26%, #ffffff38 59%, #fff9 68%, transparent 71%);
+  opacity: 0;
+}
+.portfolio .andre-key:active { transform: none; }
+.andre-key svg { width: 1.1em; height: 1.1em; }
+.andre-key[data-down] span::after { opacity: 1; }
+.portfolio .andre-key[data-down] span {
+  transform: var(--pressed);
+  transition-duration: .055s;
+}
+.andre-frames {
+  position: absolute;
+  right: var(--side);
+  bottom: clamp(32px, 3vw, 56px);
+  display: flex;
+  gap: 10px;
+}
+.andre-frames button {
+  width: clamp(52px, 4.2vw, 76px);
+  aspect-ratio: .86;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--night);
+  box-shadow: 0 0 0 1px #fff6, 0 3px 12px #0004;
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.andre-frames img { position: absolute; top: -9%; height: 145%; width: auto; max-width: none; left: 50%; transform: translateX(-64%); }
+.andre-frames button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--night), 0 0 0 4px white; }
+.pf-about :focus-visible { outline-color: #fff; outline-offset: 7px; }
+.pf-about .andre-key:focus-visible { outline: none; }
+.andre-key:focus-visible::before { outline: 2px solid white; outline-offset: .24em; }
+
+@media (hover: hover) and (pointer: fine) {
+  .andre-frames button:hover { transform: translateY(-5px); }
+  .andre-copy a:hover { border-color: currentColor; }
+}
+@keyframes andre-develop {
+  from { scale: 1.035; filter: blur(8px); opacity: .2; }
+}
+@keyframes andre-sign { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .andre-key:hover:not([data-down]) span { transform: translateY(-.23em); }
+  }
+  .andre-stage[data-fallback="true"] .andre-shot[aria-hidden="false"] { animation: andre-develop .37s ease-out; }
+  @supports (animation-timeline: view()) {
+    .pf-about h2 path {
+      stroke-dasharray: 1;
+      animation: andre-sign linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio .andre-key[data-down] span { transform: translateY(-.18em); }
+}
+@media (max-width: 1050px) {
+  .pf-about { padding-inline: var(--side); min-height: 560px; }
+  .andre-copy { width: 44vw; }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 540px) {
+  .pf-about::after { opacity: .055; }
+  .pf-about {
+    scroll-margin-top: 68px;
+    min-height: 0;
+    padding: min(82vw, 425px) var(--side) 60px;
+  }
+  .andre-stage {
+    inset: 0 0 auto;
+    height: min(108vw, 560px);
+    mask-image: linear-gradient(black 54%, transparent 100%);
+  }
+  .andre-copy { width: 100%; display: flex; flex-direction: column; align-items: start; }
+  .pf-about h2 { order: -1; margin: 0 0 .1em -.04em; font-size: min(18vw, 6rem); }
+  .andre-location { margin-bottom: 1.6em; }
+  .andre-frames { right: var(--side); bottom: auto; top: 26px; flex-direction: column; }
+  .andre-frames button { width: 44px; }
+  .andre-shot { height: 129%; top: -12%; left: 49%; }
+  .andre-shot:first-child { height: 134%; top: -7%; }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .pf-about { padding-top: min(82vw, 40svh); }
+  .andre-stage { height: min(108vw, 53svh); }
+}
+@media (min-width: 541px) and (max-height: 520px) and (orientation: landscape) {
+  .pf-about { min-height: calc(100svh - 80px); padding-block: 24px; }
+  .andre-location { font-size: .82rem; }
+  .pf-about h2 { font-size: min(7vw, 15svh); }
+  .andre-copy { width: 47vw; }
+  .andre-copy p { font-size: 1rem; line-height: 1.4; }
+  .andre-copy p + p { margin-block: .6em; }
+  .andre-stage { left: 49%; }
+  .andre-shot { left: 46%; }
+  .andre-frames { right: 3vw; top: 24px; bottom: auto; flex-direction: column; }
+  .andre-frames button { width: 44px; }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .pf-about { scroll-margin-top: 68px; }
+}
