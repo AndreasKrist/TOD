@@ -12,7 +12,7 @@ export type ProjectLink = {
 };
 
 export type PortfolioProject = {
-  slug: "saku" | "bojawi" | "itel-web" | "itel-app" | "clinic-emr";
+  slug: "beruang" | "saku" | "bojawi" | "itel-web" | "itel-app" | "clinic-emr";
   number: string;
   kind: string;
   eyebrow: string;
@@ -35,8 +35,43 @@ export type PortfolioProject = {
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    slug: "saku",
+    slug: "beruang",
     number: "01",
+    kind: "CREATIVE WORKSPACE",
+    eyebrow: "DESIGN / BUILD / SHIP",
+    mark: "BR",
+    orbit: "ROOM FOR\nYOUR IDEAS",
+    title: "beRuang",
+    cardTitle: "beRuang —\nRoom for your ideas",
+    description: "A creative space for notes, sketches, moodboards, and tasks, all connected on one infinite canvas.",
+    role: "Product design · Brand · Full-stack development",
+    status: "Live web app, free to start",
+    availability: "SHIPPED",
+    brief: "You see something, a good thought clicks, and you hit save. A week later the post is still there, but the thought is gone. I designed and built beRuang to keep the thought: write it down in seconds, see it again later, and connect it to other ideas.",
+    outcome: "beRuang is live at getberuang.com, in English and Indonesian, on phones, tablets, and laptops. People can try the whole workspace on the landing page before they make an account.",
+    metrics: [
+      "Live at getberuang.com, free to start",
+      "Canvas, thoughts, moodboard, and tasks that stay in sync",
+      "Shared spaces for working on ideas together",
+    ],
+    steps: [
+      { label: "01 / CATCH", title: "Make saving a thought quick", copy: "A thought can come in from the phone's share menu, a pasted screenshot, a voice note, or one shortcut on a laptop. What you think comes first, and the link or picture that sparked it stays attached." },
+      { label: "02 / RETURN", title: "Bring old thoughts back", copy: "Each day the bear on the home screen picks one older thought to look at again, so you can add a line to it or connect it to something new." },
+      { label: "03 / CONNECT", title: "Give ideas a place", copy: "Notes, photos, colors, and tasks sit together on an endless canvas. Wires show how they relate, and a map draws the same connections by itself." },
+    ],
+    cover: { src: "/work/beruang-canvas.webp", alt: "beRuang canvas with photos, a color palette, sticky notes, and tasks connected by dashed lines", caption: "BERUANG / INFINITE CANVAS" },
+    gallery: [
+      { src: "/work/beruang-canvas.webp", alt: "beRuang canvas with connected photos, colors, notes, and tasks", caption: "CANVAS / IDEAS SIDE BY SIDE" },
+      { src: "/work/beruang-board.webp", alt: "beRuang board with saved photos, posters, and color palettes", caption: "BOARD / SAVED REFERENCES" },
+      { src: "/work/beruang-thoughts.webp", alt: "beRuang thoughts view with a list of notes", caption: "THOUGHTS / NOTES AND QUOTES" },
+    ],
+    links: [
+      { label: "Try beRuang", url: "https://getberuang.com" },
+    ],
+  },
+  {
+    slug: "saku",
+    number: "02",
     kind: "FINTECH WEB APP",
     eyebrow: "DESIGN / BUILD / SHIP",
     mark: "SK",
@@ -71,7 +106,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "bojawi",
-    number: "02",
+    number: "03",
     kind: "IOS + ANDROID APP",
     eyebrow: "MOBILE / INTEGRATION / RELEASE",
     mark: "BJ",
@@ -105,7 +140,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "itel-web",
-    number: "03",
+    number: "04",
     kind: "NEXT.JS REPLATFORM",
     eyebrow: "REBUILD / SCALE / LAUNCH",
     mark: "IW",
@@ -138,7 +173,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "itel-app",
-    number: "04",
+    number: "05",
     kind: "IOS + ANDROID APP",
     eyebrow: "MOBILE / API / PRODUCT",
     mark: "IA",
@@ -172,7 +207,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "clinic-emr",
-    number: "05",
+    number: "06",
     kind: "CLINIC EMR WEB APP",
     eyebrow: "DESIGN / BUILD / IN PROGRESS",
     mark: "EM",

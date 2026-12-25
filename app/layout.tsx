@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import ScrollReveal from "@/components/scroll-reveal";
 import { siteUrl } from "@/lib/articles";
 
 const fullName = "Andreas Mardohar Kristianto";
@@ -18,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ScrollReveal />{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
 }

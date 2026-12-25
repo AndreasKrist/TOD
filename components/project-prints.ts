@@ -1,4 +1,4 @@
-// All five prints use the same coordinates, including the counter in the A.
+// All prints use the same coordinates, including the counter in the A.
 // One unit square is fitted to the viewport, independent of device pixel ratio.
 type Context = CanvasRenderingContext2D;
 type Print = (c: Context, w: number, h: number, phase: number) => void;
@@ -28,6 +28,54 @@ function grid(c: Context, w: number, h: number, step: number, color: string) {
   c.strokeStyle = color;
   c.stroke();
 }
+
+const sticker: Print = (c, w, h, t) => {
+  shade(c, w, h, "#ffc928");
+  c.fillStyle = "#16161a30";
+  for (let x = -Math.ceil(w / 26) * 26; x < w; x += 26) {
+    for (let y = -Math.ceil(h / 26) * 26; y < h; y += 26) c.fillRect(x - 1.2, y - 1.2, 2.4, 2.4);
+  }
+  // Cards on beRuang's canvas, wired to the mark in the middle.
+  const cards = [[-300, -250, "#2653f5", -7], [298, -150, "#ff643f", 8], [-318, 196, "#75dabe", 6], [306, 236, "#ffb6d5", -6]] as const;
+  c.lineWidth = 3;
+  c.strokeStyle = "#16161a";
+  c.setLineDash([11, 9]);
+  c.lineDashOffset = -t * 70;
+  c.beginPath();
+  for (const [x, y] of cards) { c.moveTo(-40, 0); c.lineTo(x, y); }
+  c.stroke();
+  c.setLineDash([]);
+  cards.forEach(([x, y, color, tilt], i) => {
+    c.save();
+    c.translate(x, y + 9 * Math.sin(t * 3 + i * 1.7));
+    c.rotate((tilt + 3 * t) * Math.PI / 180);
+    for (const [offset, fill] of [[6, "#16161a"], [0, "#fff"]] as const) {
+      c.fillStyle = fill;
+      c.beginPath();
+      c.roundRect(-62 + offset, -62 + offset, 124, 124, 18);
+      c.fill();
+    }
+    c.stroke();
+    c.fillStyle = color;
+    c.beginPath();
+    c.roundRect(-48, -48, 96, 96, 9);
+    c.fill();
+    c.restore();
+  });
+  // A die-cut sticker of the mark, with the bear's ears.
+  const a = new Path2D(mark());
+  for (const x of [-126, 0]) { a.moveTo(x + 37, -186); a.arc(x, -186, 37, 0, tau); }
+  c.lineJoin = "round";
+  c.strokeStyle = "#16161a38";
+  c.lineWidth = 46;
+  c.save(); c.translate(5, 9); c.stroke(a); c.restore();
+  c.strokeStyle = "#fff";
+  c.lineWidth = 42;
+  c.stroke(a);
+  c.fillStyle = "#16161a";
+  c.fill(mark(), "evenodd");
+  for (const x of [-126, 0]) { c.beginPath(); c.arc(x, -186, 37, 0, tau); c.fill(); }
+};
 
 const blueprint: Print = (c, w, h, t) => {
   shade(c, w, h, "#143dd2");
@@ -247,6 +295,7 @@ const engraving: Print = (c, w, h, t) => {
 };
 
 export const prints = [
+  { slug: "beruang", draw: sticker, dark: false },
   { slug: "bojawi", draw: blueprint, dark: true },
   { slug: "itel-app", draw: alloy, dark: false },
   { slug: "itel-web", draw: display, dark: true },

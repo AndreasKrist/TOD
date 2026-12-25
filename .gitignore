@@ -2,9 +2,14 @@
 /node_modules
 /.next
 /out
+/.open-next
+/.wrangler
 
 # local environment files
 .env*
+!.env.example
+!.env.production
+.dev.vars
 
 # operating system files
 .DS_Store

@@ -1,43 +1,39 @@
 import { ImageResponse } from "next/og";
-import { getArticle } from "@/lib/articles";
+import { getArticle, siteUrl } from "@/lib/articles";
+import { dayOf } from "@/lib/day";
 
-export const alt = "Thoughts Of the Day — Article";
+export const alt = "A calendar leaf with the date and title of this thought";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 type Props = { params: Promise<{ slug: string }> };
 
+const besley = async (weight: 700 | 900) => ({
+  name: "Besley",
+  weight,
+  data: await fetch(siteUrl(`/fonts/besley-latin-${weight}-normal.woff`)).then((file) => file.arrayBuffer()),
+});
+
 export default async function Image({ params }: Props) {
-  const article = await getArticle((await params).slug);
+  const [article, ...fonts] = await Promise.all([getArticle((await params).slug), besley(700), besley(900)]);
   const title = (article?.title ?? "Thoughts Of the Day").slice(0, 90);
-  const excerpt = (article?.excerpt ?? "Essays on faith, philosophy, and the occasional line of code.").slice(0, 140);
+  const day = dayOf(article?.published_at ?? null);
+  const ink = "#15213f";
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#f5f3ed",
-          color: "#171719",
-          padding: "80px",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, letterSpacing: 4 }}>
-          <div style={{ display: "flex", background: "#d5ef42", padding: "8px 20px", borderRadius: 999 }}>TOD</div>
-          <span>THOUGHTS OF THE DAY</span>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", gap: 64, padding: "0 72px", background: "#f4a7b9", color: ink, fontFamily: "Besley", fontWeight: 700 }}>
+        <div style={{ width: 380, display: "flex", flexDirection: "column", alignItems: "center", background: "white", borderTop: "28px solid #cf2418", padding: "24px 0 30px" }}>
+          <span style={{ fontSize: 34 }}>{`${day.month} ${day.year}`}</span>
+          <span style={{ fontSize: 290, fontWeight: 900, lineHeight: 1, letterSpacing: -22, marginLeft: -22, color: day.sunday ? "#cf2418" : ink }}>{day.number}</span>
+          <span style={{ fontSize: 34 }}>{day.weekday}</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 980 }}>
-          <span style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2 }}>{title}</span>
-          <span style={{ fontSize: 30, color: "#706f69", lineHeight: 1.3 }}>{excerpt}</span>
+        <div style={{ flex: 1, height: 460, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <span style={{ fontSize: title.length > 45 ? 60 : 78, fontWeight: 900, lineHeight: 1.06, letterSpacing: -2.5 }}>{title}</span>
+          <span style={{ fontSize: 32 }}>Thoughts Of the Day, by Andreas Kristianto</span>
         </div>
-        <div style={{ display: "flex", fontSize: 26 }}>BY ANDRE</div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts },
   );
 }

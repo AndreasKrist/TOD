@@ -8,7 +8,7 @@ import { deleteCommonplaceEntry, publishCommonplaceEntry, saveCommonplaceDraft }
 type Props = { searchParams: Promise<{ editing?: string; saved?: string; error?: string; deleted?: string }> };
 
 export default async function CommonplaceStudioPage({ searchParams }: Props) {
-  if (!isSupabaseConfigured()) return <main className="setup-page"><a href="/" className="logo">T<span>O</span>D<em>®</em></a><h1>THE WRITING ROOM<br />NEEDS ITS KEY.</h1><p>Add the TOD Supabase variables from <code>.env.example</code>, then restart the app.</p></main>;
+  if (!isSupabaseConfigured()) return <main className="setup-page"><a href="/" className="logo">T<span>O</span>D<em>®</em></a><h1>THE WRITING ROOM<br />NEEDS ITS KEY.</h1><p>Add the TOD Supabase variables from <code>.dev.vars.example</code>, then restart the app.</p></main>;
   const auth = await createClientForRequest();
   const { data: { user } } = await auth.auth.getUser();
   if (!user || !isAdminEmail(user.email)) redirect("/login");

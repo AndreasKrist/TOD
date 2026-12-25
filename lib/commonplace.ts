@@ -1,6 +1,7 @@
+import { connection } from "next/server";
 import { cache } from "react";
 import { isSupabaseConfigured } from "./supabase/config";
-import { createClientForRequest } from "./supabase/server";
+import { createPublicClient } from "./supabase/server";
 
 export type CommonplaceEntry = {
   id: string;
@@ -15,7 +16,8 @@ export type CommonplaceEntry = {
 
 export const getPublishedCommonplaceEntries = cache(async () => {
   if (!isSupabaseConfigured()) return [] as CommonplaceEntry[];
-  const supabase = await createClientForRequest();
+  await connection();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("commonplace_entries")
     .select("*")

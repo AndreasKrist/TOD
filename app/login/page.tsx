@@ -1,3 +1,4 @@
+import TodShell from "@/components/tod-shell";
 import { sendMagicLink } from "./actions";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
@@ -15,20 +16,19 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const error = errorMessage(params.error);
 
   return (
-    <main className="login-page">
-      <a className="logo" href="/">T<span>O</span>D<em>®</em></a>
-      <section>
-        <p className="eyebrow"><span /> AUTHOR ACCESS</p>
-        <h1>THE<br /><i>writing room</i></h1>
-        {!ready ? <p className="login-message">Supabase still needs to be connected to TOD.</p> : params.sent ? <p className="login-message">Check your inbox. The magic link will bring you straight to the writing room.</p> : (
+    <TodShell>
+      <section className="td-login">
+        <h1>The writing room</h1>
+        {!ready ? <p>Supabase still needs to be connected to TOD.</p>
+          : params.sent ? <p role="status">Check your inbox. The link in the email opens the writing room.</p> : (
           <form action={sendMagicLink}>
             <label htmlFor="email">Your email</label>
             <input id="email" name="email" type="email" placeholder="you@email.com" required autoComplete="email" />
-            <button>SEND MY MAGIC LINK <span>↗</span></button>
-            {error && <p className="login-error">{error}</p>}
+            <button className="td-button td-button-solid">Email me a sign-in link</button>
+            {error && <p className="td-error" role="alert">{error}</p>}
           </form>
         )}
       </section>
-    </main>
+    </TodShell>
   );
 }

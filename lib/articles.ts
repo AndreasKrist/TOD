@@ -1,6 +1,7 @@
+import { connection } from "next/server";
 import { cache } from "react";
 import { isSupabaseConfigured } from "./supabase/config";
-import { createClientForRequest } from "./supabase/server";
+import { createPublicClient } from "./supabase/server";
 
 export type GridCell = { type: "text" | "image"; content: string; alt?: string };
 export type ContentBlock = { id: string; type: "paragraph" | "heading" | "subheading" | "quote" | "list" | "numbered" | "callout" | "divider" | "image" | "image_text" | "grid"; content: string; alt?: string; text?: string; layout?: "image-left" | "image-right"; ratio?: "50-50" | "60-40" | "75-25" | "40-60" | "25-75"; left?: GridCell; right?: GridCell };
@@ -12,7 +13,8 @@ export type Article = {
 
 export const getPublishedArticles = cache(async (homeOnly = false) => {
   if (!isSupabaseConfigured()) return [] as Article[];
-  const supabase = await createClientForRequest();
+  await connection(); // always read the latest, never a copy from build time
+  const supabase = createPublicClient();
   let query = supabase.from("articles").select("*").eq("status", "published").order("published_at", { ascending: false });
   if (homeOnly) query = query.eq("show_on_home", true);
   const { data } = await query;
@@ -21,26 +23,26 @@ export const getPublishedArticles = cache(async (homeOnly = false) => {
 
 export const getArticle = cache(async (slug: string) => {
   if (!isSupabaseConfigured()) return null;
-  const supabase = await createClientForRequest();
+  await connection(); // always read the latest, never a copy from build time
+  const supabase = createPublicClient();
   const { data } = await supabase.from("articles").select("*").eq("slug", slug).eq("status", "published").maybeSingle();
   return data as Article | null;
 });
 
+const origin = process.env.NODE_ENV === "production" ? "https://andreaskristianto.com" : "http://localhost:3000";
+
 export function siteUrl(path = "") {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  const configuredIsLocal = configuredUrl ? /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredUrl) : false;
-  const baseUrl = (
-    configuredUrl && (!configuredIsLocal || !vercelProductionUrl)
-      ? configuredUrl
-      : vercelProductionUrl
-        ? `https://${vercelProductionUrl}`
-        : "http://localhost:3000"
-  ).replace(/\/+$/, "");
-  const normalizedPath = path ? `/${path.replace(/^\/+/, "")}` : "";
-  return `${baseUrl}${normalizedPath}`;
+  return path ? `${origin}/${path.replace(/^\/+/, "")}` : origin;
 }
-export function formatDate(value: string | null) {
-  if (!value) return "UNPUBLISHED";
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", year: "numeric" }).format(new Date(value)).toUpperCase();
+
+export function readingMinutes(article: Article) {
+  const text = (article.content ?? [])
+    .flatMap(({ type, content, text, left, right }) => [
+      type.startsWith("image") ? "" : content,
+      text,
+      left?.type === "text" ? left.content : "",
+      right?.type === "text" ? right.content : "",
+    ])
+    .join(" ");
+  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
 }

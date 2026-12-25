@@ -1,0 +1,5 @@
+# Copy to .dev.vars and fill in. Private values only: never put these in a .env file,
+# because the Cloudflare build copies .env files into the Worker.
+SUPABASE_SECRET_KEY=sb_secret_your_key
+# Up to five comma-separated author emails.
+TOD_ADMIN_EMAILS=you@example.com,second-writer@example.com

@@ -111,6 +111,7 @@
   place-items: center;
   background: var(--surface);
 }
+.pf-beruang { --surface: linear-gradient(140deg, #ffe07a, #ffc928 65%, #f7ab1b); }
 .pf-saku { --surface: linear-gradient(140deg, #f4e6db, #d39c9d 70%, #b47f8a); }
 .pf-bojawi { --surface: linear-gradient(145deg, #a0baf3, #466db0 60%, #223c70); }
 .pf-itel-web { --surface: linear-gradient(150deg, #fbe7c6, #ed9357); }
@@ -313,3 +314,4 @@
   html:has(.portfolio) { scroll-behavior: auto; }
   .portfolio *, .portfolio *::before, .portfolio *::after { animation: none !important; transition: none !important; }
 }
+.pf-case > div:has(> figure:last-child) + div { margin-top: clamp(32px, 4vw, 72px); }

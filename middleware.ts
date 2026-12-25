@@ -23,6 +23,7 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
+// Only the author signs in, so readers skip the session check.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: ["/studio/:path*", "/login", "/auth/:path*", "/api/:path*"],
 };

@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "andreaskristianto",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "andreaskristianto" }],
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true },
+  // next.config.ts sends www to the bare domain.
+  "routes": [
+    { "pattern": "andreaskristianto.com", "custom_domain": true },
+    { "pattern": "www.andreaskristianto.com", "custom_domain": true }
+  ]
+}

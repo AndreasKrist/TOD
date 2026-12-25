@@ -18,6 +18,13 @@ export async function createClientForRequest() {
   );
 }
 
+/** Reads published work without cookies, for pages everyone can open. */
+export function createPublicClient() {
+  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+}
+
 export function createServiceClient() {
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!key) throw new Error("Missing SUPABASE_SECRET_KEY");
